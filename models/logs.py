@@ -16,7 +16,7 @@ class OrderEvent(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     order_id = Column(UUID(as_uuid=True))
     event_type = Column(Text)
-    metadata = Column(JSON)
+    event_metadata = Column("metadata", JSON)
     created_at = Column(TIMESTAMP, server_default=func.now())
 
 class SMSLog(Base):
